@@ -35,7 +35,7 @@ function getColoredTiming(ms: number): string {
 export type ActionError = {
   message: string;
   status: number;
-  errors?: z.ZodError['errors'];
+  errors?: z.ZodError['issues'];
 };
 
 /**
@@ -179,13 +179,13 @@ export function createAction<TInput, TOutput>(config: {
       const isProd = env.NODE_ENV === 'production';
       if (error instanceof z.ZodError) {
         // Get the first error message for a more specific error
-        const firstErrorMessage = error.errors[0]?.message || 'Validation failed';
+        const firstErrorMessage = error.issues[0]?.message || 'Validation failed';
         return {
           data: null,
           error: {
             message: firstErrorMessage,
             status: 400,
-            errors: error.errors,
+            errors: error.issues,
           },
         };
       }

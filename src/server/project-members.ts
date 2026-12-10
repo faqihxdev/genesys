@@ -23,8 +23,8 @@ export const addProjectMember = createAction({
     projectId: z.string().min(1, 'Project ID is required'),
     userId: z.string().min(1, 'User ID is required'),
     role: z.enum(['member', 'owner'], {
-      required_error: 'Role is required',
-      invalid_type_error: 'Role must be either member or owner',
+      error: (issue) =>
+        issue.input === undefined ? 'Role is required' : 'Role must be either member or owner',
     }),
   }),
   requireAuth: true,
@@ -106,8 +106,8 @@ export const updateProjectMemberRole = createAction({
     projectId: z.string().min(1, 'Project ID is required'),
     userId: z.string().min(1, 'User ID is required'),
     role: z.enum(['member', 'owner'], {
-      required_error: 'Role is required',
-      invalid_type_error: 'Role must be either member or owner',
+      error: (issue) =>
+        issue.input === undefined ? 'Role is required' : 'Role must be either member or owner',
     }),
   }),
   requireAuth: true,

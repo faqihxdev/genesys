@@ -20,7 +20,7 @@ export const createFeedback = createAction({
   validator: z.object({
     title: z.string().min(5, 'Title must be at least 5 characters'),
     type: z.enum(['bug', 'feature', 'improvement', 'other'], {
-      required_error: 'Please select a feedback type',
+      error: 'Please select a feedback type',
     }),
     description: z
       .string()
@@ -29,7 +29,7 @@ export const createFeedback = createAction({
     satisfaction: z.enum(
       ['very-satisfied', 'satisfied', 'neutral', 'dissatisfied', 'very-dissatisfied'],
       {
-        required_error: 'Please rate your satisfaction',
+        error: 'Please rate your satisfaction',
       }
     ),
   }),

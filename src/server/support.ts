@@ -20,10 +20,10 @@ export const createSupportTicket = createAction({
   validator: z.object({
     subject: z.string().min(5, 'Subject must be at least 5 characters'),
     category: z.enum(['technical', 'billing', 'feature', 'other'], {
-      required_error: 'Please select a category',
+      error: 'Please select a category',
     }),
     priority: z.enum(['low', 'medium', 'high'], {
-      required_error: 'Please select a priority',
+      error: 'Please select a priority',
     }),
     description: z
       .string()
