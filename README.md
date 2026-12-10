@@ -3,9 +3,9 @@
 Generate synthetic customer personas, run them through branching marketing funnels, and analyze
 AI-generated reactions, conversion, and sentiment.
 
-[Live app](https://genesys.utf.sh) · [CI](https://github.com/faqihxdev/genesys/actions/workflows/ci.yml) · [Development & deployment](docs/development.md)
+[CI](https://github.com/faqihxdev/genesys/actions/workflows/ci.yml) · [Development & deployment](docs/development.md)
 
-[![Genesys landing page](docs/images/landing-page.jpg)](https://genesys.utf.sh)
+![Genesys landing page](docs/images/landing-page.jpg)
 
 ## Architecture
 
